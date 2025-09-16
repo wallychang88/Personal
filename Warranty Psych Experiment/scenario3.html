@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scenario 3 - Warranty Study</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen py-12">
+  <div class="max-w-6xl mx-auto px-4">
+    <h1 class="text-3xl font-bold text-center text-gray-900 mb-16">Scenario 3</h1>
+    
+    <div class="flex flex-col lg:flex-row gap-12 items-start">
+      <!-- Product Section -->
+      <div class="w-full lg:w-1/2 bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div class="p-6">
+          <h2 class="text-xl font-semibold text-gray-700 mb-2">Your New Gadget</h2>
+          <p class="text-gray-500 mb-4">$525 Premium Device</p>
+        </div>
+        <img src="Hp_computer.png" alt="HP Computer" class="w-full h-64 object-contain">
+      </div>
+      
+      <!-- Warranty Options -->
+      <div class="w-full lg:w-1/2 space-y-6">
+        <div class="card-container">
+          <!-- Warranty Card 1 -->
+          <div class="transform transition-all hover:scale-[1.02] duration-300">
+            <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="text-xl font-bold text-gray-900">1-Year Warranty</h3>
+                  <p class="text-gray-500 mt-1">Extended Coverage</p>
+                </div>
+                <div class="bg-blue-50 py-1 px-3 rounded-full">
+                  <p class="text-blue-800 font-bold text-2xl">$47.99</p>
+                </div>
+              </div>
+              
+              <div class="mt-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2 flex justify-between">
+                  <span>Value Perception (0-10)</span>
+                  <span id="slider-value-1">5.0</span>
+                </label>
+                <input 
+                  type="range" 
+                  min="0" 
+                  max="10" 
+                  step="0.5" 
+                  value="5" 
+                  class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                  oninput="document.getElementById('slider-value-1').textContent = this.value"
+                  data-option="1">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Warranty Card 2 -->
+          <div class="transform transition-all hover:scale-[1.02] duration-300 mt-6">
+            <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="text-xl font-bold text-gray-900">2-Year Warranty</h3>
+                  <p class="text-gray-500 mt-1">Extended Coverage</p>
+                </div>
+                <div class="bg-blue-50 py-1 px-3 rounded-full">
+                  <p class="text-blue-800 font-bold text-2xl">$79.99</p>
+                </div>
+              </div>
+              
+              <div class="mt-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2 flex justify-between">
+                  <span>Value Perception (0-10)</span>
+                  <span id="slider-value-2">5.0</span>
+                </label>
+                <input 
+                  type="range" 
+                  min="0" 
+                  max="10" 
+                  step="0.5" 
+                  value="5" 
+                  class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                  oninput="document.getElementById('slider-value-2').textContent = this.value"
+                  data-option="2">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Warranty Card 3 -->
+          <div class="transform transition-all hover:scale-[1.02] duration-300 mt-6">
+            <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="text-xl font-bold text-gray-900">3-Year Warranty</h3>
+                  <p class="text-gray-500 mt-1">Extended Coverage</p>
+                </div>
+                <div class="bg-blue-50 py-1 px-3 rounded-full">
+                  <p class="text-blue-800 font-bold text-2xl">$129.99</p>
+                </div>
+              </div>
+              
+              <div class="mt-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2 flex justify-between">
+                  <span>Value Perception (0-10)</span>
+                  <span id="slider-value-3">5.0</span>
+                </label>
+                <input 
+                  type="range" 
+                  min="0" 
+                  max="10" 
+                  step="0.5" 
+                  value="5" 
+                  class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                  oninput="document.getElementById('slider-value-3').textContent = this.value"
+                  data-option="3">
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Purchase Choice -->
+        <div class="bg-white rounded-xl p-6 mt-8 shadow-sm">
+          <h4 class="text-lg font-medium text-gray-900 mb-4">Which warranty would you purchase?</h4>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <input type="radio" id="choice-1" name="purchase" value="1" class="hidden peer">
+              <label for="choice-1" class="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-lg cursor-pointer peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:ring-2 peer-checked:ring-blue-100 hover:bg-gray-50 transition-all">
+                <div class="text-lg font-bold">1-Year</div>
+                <div class="text-blue-800 font-medium">$47.99</div>
+              </label>
+            </div>
+            
+            <div>
+              <input type="radio" id="choice-2" name="purchase" value="2" class="hidden peer">
+              <label for="choice-2" class="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-lg cursor-pointer peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:ring-2 peer-checked:ring-blue-100 hover:bg-gray-50 transition-all">
+                <div class="text-lg font-bold">2-Year</div>
+                <div class="text-blue-800 font-medium">$79.99</div>
+              </label>
+            </div>
+            
+            <div>
+              <input type="radio" id="choice-3" name="purchase" value="3" class="hidden peer">
+              <label for="choice-3" class="flex flex-col items-center justify-center p-4 border border-gray-200 rounded-lg cursor-pointer peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:ring-2 peer-checked:ring-blue-100 hover:bg-gray-50 transition-all">
+                <div class="text-lg font-bold">3-Year</div>
+                <div class="text-blue-800 font-medium">$129.99</div>
+              </label>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="mt-10 flex justify-between">
+          <button onclick="window.location.href='scenario2.html'" class="px-6 py-3 text-gray-600 font-medium rounded-lg hover:bg-gray-100 transition-colors">
+            Back
+          </button>
+          <button id="next-btn" onclick="saveData(3)" disabled class="px-8 py-3 bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed">
+            See Results
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize libraries
+    AOS.init();
+    feather.replace();
+    
+    // Form validation
+    const nextBtn = document.getElementById('next-btn');
+    const radios = document.querySelectorAll('input[name="purchase"]');
+    const sliders = document.querySelectorAll('input[type="range"]');
+
+    function validateForm() {
+      const isRadioSelected = Array.from(radios).some(r => r.checked);
+      nextBtn.disabled = !isRadioSelected;
+    }
+
+    // Add event listeners
+    sliders.forEach(s => s.addEventListener('change', validateForm));
+    radios.forEach(r => r.addEventListener('change', validateForm));
+    
+    // Save data to localStorage
+    function saveData(scenarioNum) {
+      // Get user ID
+      const userId = localStorage.getItem('user_id');
+      if (!userId) window.location.href = 'index.html';
+      
+      // Get ratings
+      const ratings = {};
+      document.querySelectorAll('input[type="range"]').forEach(slider => {
+        const option = slider.getAttribute('data-option');
+        ratings[`option${option}`] = parseFloat(slider.value);
+      });
+      
+      // Get purchase selection
+      const purchaseChoice = Array.from(document.querySelectorAll('input[name="purchase"]'))
+        .find(r => r.checked).value;
+      
+      // Save to local storage
+      const responses = JSON.parse(localStorage.getItem('responses') || '{}');
+      responses[`scenario${scenarioNum}`] = {
+        ratings: ratings,
+        purchase: parseInt(purchaseChoice)
+      };
+      
+      localStorage.setItem('responses', JSON.stringify(responses));
+      
+      // Navigate to results page
+      window.location.href = 'results.html';
+    }
+  </script>
+</body>
+</html>

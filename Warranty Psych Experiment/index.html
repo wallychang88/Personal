@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warranty Perception Study</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#3B82F6',
+              secondary: '#1E40AF'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+      body { font-family: 'Inter', sans-serif; }
+      .fade-in { animation: fadeIn 0.5s; }
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+  <div class="max-w-4xl w-full bg-white rounded-2xl shadow-xl p-8 md:p-12" data-aos="fade-up">
+    <div class="text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Imagine you've just bought a $525 gadget</h1>
+      <p class="text-gray-600 mb-8 max-w-2xl mx-auto text-xl">
+        The generous warranty provider offers you 3 different extended warranty contracts. For each scenario: 
+        <span class="font-semibold">(1)</span> Rate each option on your value perception <span class="font-mono">(0-10)</span> and
+        <span class="font-semibold">(2)</span> Choose the one option you would actually purchase.
+      </p>
+      <img src="http://static.photos/technology/1024x576/42" alt="Gadget" class="rounded-xl mx-auto mb-8 w-full max-w-lg">
+      <button onclick="startExperiment()" class="bg-primary hover:bg-secondary text-white font-bold py-4 px-8 rounded-full text-xl transition-all transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-300">
+        Start Experiment
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function startExperiment() {
+      const userId = `user_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+      localStorage.setItem('user_id', userId);
+      localStorage.setItem('responses', JSON.stringify({}));
+      window.location.href = 'scenario1.html';
+    }
+
+    AOS.init({ duration: 800 });
+    feather.replace();
+  </script>
+</body>
+</html>

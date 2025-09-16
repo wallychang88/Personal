@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Warranty Study</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#3B82F6',
+              secondary: '#1E40AF'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+      body { font-family: 'Inter', sans-serif; }
+      .fade-in { animation: fadeIn 0.5s; }
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen py-12">
+  <div class="max-w-6xl mx-auto px-4">
+    <h1 class="text-4xl font-bold text-center text-gray-900 mb-16">Thank You for Participating!</h1>
+    
+    <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Your Responses Summary</h2>
+      
+      <div id="results-container" class="space-y-6">
+        <!-- Results will be populated by JavaScript -->
+      </div>
+    </div>
+    
+    <div class="text-center">
+      <button onclick="startNewExperiment()" class="bg-primary hover:bg-secondary text-white font-bold py-4 px-8 rounded-full text-xl transition-colors focus:outline-none focus:ring-4 focus:ring-blue-300 mr-4">
+        Start New Experiment
+      </button>
+      <button onclick="downloadResults()" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-4 px-8 rounded-full text-xl transition-colors focus:outline-none focus:ring-4 focus:ring-gray-300">
+        Download Results
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Initialize libraries
+    feather.replace();
+    
+    // Load and display results
+    function loadResults() {
+      const responses = JSON.parse(localStorage.getItem('responses') || '{}');
+      const userId = localStorage.getItem('user_id');
+      
+      if (!userId || Object.keys(responses).length === 0) {
+        document.getElementById('results-container').innerHTML = 
+          '<p class="text-gray-500 text-center">No data found. Please complete the experiment first.</p>';
+        return;
+      }
+      
+      let resultsHTML = `<div class="mb-4 text-sm text-gray-600">User ID: ${userId}</div>`;
+      
+      Object.keys(responses).forEach(scenarioKey => {
+        const scenario = responses[scenarioKey];
+        const scenarioNum = scenarioKey.replace('scenario', '');
+        
+        resultsHTML += `
+          <div class="border border-gray-200 rounded-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">${scenarioKey.charAt(0).toUpperCase() + scenarioKey.slice(1)}</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-medium text-gray-700 mb-3">Value Perceptions</h4>
+                <div class="space-y-2">
+                  ${Object.keys(scenario.ratings).map(option => 
+                    `<div class="flex justify-between">
+                      <span class="text-gray-600">${option.charAt(0).toUpperCase() + option.slice(1)}:</span>
+                      <span class="font-medium">${scenario.ratings[option]}/10</span>
+                    </div>`
+                  ).join('')}
+                </div>
+              </div>
+              
+              <div>
+                <h4 class="font-medium text-gray-700 mb-3">Purchase Choice</h4>
+                <div class="bg-blue-50 p-3 rounded-lg">
+                  <span class="text-blue-800 font-semibold">
+                    ${scenario.purchase}-Year Warranty Selected
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      
+      document.getElementById('results-container').innerHTML = resultsHTML;
+    }
+    
+    // Start new experiment
+    function startNewExperiment() {
+      localStorage.removeItem('user_id');
+      localStorage.removeItem('responses');
+      window.location.href = 'index.html';
+    }
+    
+    // Download results as JSON
+    function downloadResults() {
+      const responses = JSON.parse(localStorage.getItem('responses') || '{}');
+      const userId = localStorage.getItem('user_id');
+      
+      const data = {
+        userId: userId,
+        timestamp: new Date().toISOString(),
+        responses: responses
+      };
+      
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `warranty-study-results-${userId}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+    
+    // Load results when page loads
+    loadResults();
+  </script>
+</body>
+</html>
